@@ -23,9 +23,21 @@
         android:id="@+id/rgDifficulty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <RadioButton android:id="@+id/rbEasy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Легкий" />
-        <RadioButton android:id="@+id/rbMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Середній" />
-        <RadioButton android:id="@+id/rbHard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Складний" />
+        <RadioButton
+            android:id="@+id/rbEasy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Легкий" />
+        <RadioButton
+            android:id="@+id/rbMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Середній" />
+        <RadioButton
+            android:id="@+id/rbHard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Складний" />
     </RadioGroup>
 
     <TextView
@@ -39,8 +51,16 @@
         android:id="@+id/rgType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <RadioButton android:id="@+id/rbTheory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Теоретичне" />
-        <RadioButton android:id="@+id/rbPractice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Практичне" />
+        <RadioButton
+            android:id="@+id/rbTheory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Теоретичне" />
+        <RadioButton
+            android:id="@+id/rbPractice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Практичне" />
     </RadioGroup>
 
     <Button
@@ -49,5 +69,12 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="ОК" />
+
+    <Button
+        android:id="@+id/btnOpen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Відкрити сховище" />
 
 </LinearLayout>

@@ -41,6 +41,7 @@ class InputFragment : Fragment() {
         rgDifficulty = view.findViewById(R.id.rgDifficulty)
         rgType = view.findViewById(R.id.rgType)
         val btnOk = view.findViewById<Button>(R.id.btnOk)
+        val btnOpen = view.findViewById<Button>(R.id.btnOpen)
 
         btnOk.setOnClickListener {
             val questionText = etQuestion.text.toString().trim()
@@ -59,6 +60,8 @@ class InputFragment : Fragment() {
                     Тип: $selectedType
                 """.trimIndent()
 
+                saveToFile(resultString)
+
                 val resultFragment = ResultFragment.newInstance(resultString)
                 parentFragmentManager.beginTransaction()
                     .replace(R.id.fragment_container, resultFragment)
@@ -67,6 +70,25 @@ class InputFragment : Fragment() {
             }
         }
 
+        btnOpen.setOnClickListener {
+            val intent = android.content.Intent(activity, DataActivity::class.java)
+            startActivity(intent)
+        }
+
         return view
+    }
+
+    private fun saveToFile(data: String) {
+        try {
+            val fileOutputStream = context?.openFileOutput("lab3_storage.txt", android.content.Context.MODE_APPEND)
+            val dataWithSeparator = data + "\n\n------------------------\n\n"
+            fileOutputStream?.write(dataWithSeparator.toByteArray())
+            fileOutputStream?.close()
+
+            Toast.makeText(context, "Дані успішно збережено у сховище!", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(context, "Помилка при збереженні даних", Toast.LENGTH_SHORT).show()
+        }
     }
 }
